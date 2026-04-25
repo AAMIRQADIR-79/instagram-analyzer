@@ -4,13 +4,12 @@ import pandas as pd
 
 st.set_page_config(page_title="Instagram Analyzer", layout="centered")
 
-st.title("📊 Instagram Followers Analyzer")
+st.title("Instagram Followers Analyzer")
 
 followers_file = st.file_uploader("Upload followers_1.json", type="json")
 following_file = st.file_uploader("Upload following.json", type="json")
 
-# ---------- FUNCTIONS ----------
-
+# FUNCTIONS 
 def extract_usernames_followers(data):
     usernames = set()
 
@@ -32,7 +31,6 @@ def extract_usernames_following(data):
 
     for user in following_list:
         try:
-            # 🔥 FIX: use "title" instead of "value"
             username = user.get("title")
             if username:
                 usernames.add(username)
@@ -42,7 +40,7 @@ def extract_usernames_following(data):
     return usernames
 
 
-# ---------- MAIN ----------
+#  MAIN
 
 if followers_file and following_file:
     followers_data = json.load(followers_file)
@@ -58,15 +56,15 @@ if followers_file and following_file:
     not_followed_back = followers - following
     mutuals = followers & following
 
-    st.success("Analysis Complete ✅")
+    st.success("Analysis Complete ")
 
-    st.subheader(f"❌ People who DON'T follow you back ({len(not_following_back)})")
+    st.subheader(f"People who DON'T follow you back ({len(not_following_back)})")
     st.write(sorted(not_following_back))
 
-    st.subheader(f"👻 People who follow you but you DON'T follow ({len(not_followed_back)})")
+    st.subheader(f" People who follow you but you DON'T follow ({len(not_followed_back)})")
     st.write(sorted(not_followed_back))
 
-    st.subheader(f"🤝 Mutual Followers ({len(mutuals)})")
+    st.subheader(f" Mutual Followers ({len(mutuals)})")
     st.write(sorted(mutuals))
 
     # CSV fix
@@ -79,7 +77,7 @@ if followers_file and following_file:
     csv = df.to_csv(index=False)
 
     st.download_button(
-        label="📥 Download Results",
+        label=" Download Results",
         data=csv,
         file_name="instagram_analysis.csv",
         mime="text/csv"
